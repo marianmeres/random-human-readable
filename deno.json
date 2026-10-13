@@ -1,6 +1,6 @@
 {
 	"name": "@marianmeres/random-human-readable",
-	"version": "1.11.1",
+	"version": "1.12.0",
 	"exports": "./src/mod.ts",
 	"tasks": {
 		"test": "deno test",
@@ -31,6 +31,8 @@
 		"proseWrap": "preserve"
 	},
 	"minimumDependencyAge": {
-		"exclude": ["jsr:@marianmeres/*"]
+		"exclude": [
+			"jsr:@marianmeres/*"
+		]
 	}
 }
