@@ -9,6 +9,7 @@
     "jsr:@marianmeres/mcp-server@*": "1.1.2",
     "jsr:@marianmeres/npmbuild@^1.16.0": "1.16.0",
     "jsr:@marianmeres/release@*": "2.0.0",
+    "jsr:@marianmeres/release@^2.1.0": "2.1.0",
     "jsr:@marianmeres/vanilla@^1.10.0": "1.10.0",
     "jsr:@std/assert@0.223": "0.223.0",
     "jsr:@std/assert@^1.0.19": "1.0.19",
@@ -88,6 +89,9 @@
     },
     "@marianmeres/release@2.0.0": {
       "integrity": "a0358067f8500edaa795f22f6f962765a7f20edd6d8869c0793f11ee02fb47c0"
+    },
+    "@marianmeres/release@2.1.0": {
+      "integrity": "9db5dd65663b708c46f3dc06926e209f324e3cb0b80905f947646ba5adffeec0"
     },
     "@marianmeres/vanilla@1.10.0": {
       "integrity": "f0154cb3e38cf9af202586132da75d774a6a4a78e8022b6fdb65820d60a5551e"
