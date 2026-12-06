@@ -1,4 +1,5 @@
-import { assert, assertEquals, assertThrows } from "@std/assert";
+import assert from "node:assert/strict";
+import { test } from "node:test";
 import {
 	createGenerator,
 	data,
@@ -48,23 +49,23 @@ const none = {
 	joinWith: "" as string | false,
 };
 
-Deno.test("sanity check", () => {
-	assert(data.adjs.includes(getRandomAdj()));
-	assert(data.colors.includes(getRandomColor()));
-	assert(data.nouns.includes(getRandomNoun()));
-	assertEquals(getRandomSyllable().length, 2);
-	assert(/abcdefg/i.test(randomizeCase("abcdefg")));
-	assert(randomizeCase("abcdefg") !== randomizeCase("abcdefg"));
+test("sanity check", () => {
+	assert.ok(data.adjs.includes(getRandomAdj()));
+	assert.ok(data.colors.includes(getRandomColor()));
+	assert.ok(data.nouns.includes(getRandomNoun()));
+	assert.deepStrictEqual(getRandomSyllable().length, 2);
+	assert.ok(/abcdefg/i.test(randomizeCase("abcdefg")));
+	assert.ok(randomizeCase("abcdefg") !== randomizeCase("abcdefg"));
 });
 
-Deno.test("main fn works", () => {
+test("main fn works", () => {
 	const log: Record<string, boolean> = {};
 	times(100, () => {
 		log[getRandomHumanReadable() as string] = true;
 	});
-	assertEquals(Object.keys(log).length, 100);
+	assert.deepStrictEqual(Object.keys(log).length, 100);
 	Object.keys(log).forEach((k) => {
-		assertEquals(
+		assert.deepStrictEqual(
 			k.split("-").length,
 			4,
 			`Expecting '${k}' to have 4 parts`,
@@ -72,20 +73,20 @@ Deno.test("main fn works", () => {
 	});
 });
 
-Deno.test("get sentence", () => {
-	assert(typeof getRandomSentence() === "string");
+test("get sentence", () => {
+	assert.ok(typeof getRandomSentence() === "string");
 });
 
-Deno.test("digits", () => {
-	assert(
+test("digits", () => {
+	assert.ok(
 		/^\d{3}$/.test(
 			getRandomHumanReadable({ ...none, digitsCount: 3 }) as string,
 		),
 	);
 });
 
-Deno.test("special chars", () => {
-	assert(
+test("special chars", () => {
+	assert.ok(
 		/^[\W]{500}$/.test(
 			getRandomHumanReadable({
 				...none,
@@ -95,30 +96,30 @@ Deno.test("special chars", () => {
 	);
 });
 
-Deno.test("random paragraph", () => {
-	assert(typeof getRandomParagraph() === "string");
+test("random paragraph", () => {
+	assert.ok(typeof getRandomParagraph() === "string");
 });
 
-Deno.test("single-char helpers return values from their alphabets", () => {
+test("single-char helpers return values from their alphabets", () => {
 	times(50, () => {
-		assert("aeiouy".includes(getRandomVowel()));
-		assert("bcdfghjklmnpqrstvwxz".includes(getRandomConsonant()));
-		assert("0123456789".includes(getRandomDigit()));
-		assert(/[\W]/.test(getRandomSpecialChar()));
+		assert.ok("aeiouy".includes(getRandomVowel()));
+		assert.ok("bcdfghjklmnpqrstvwxz".includes(getRandomConsonant()));
+		assert.ok("0123456789".includes(getRandomDigit()));
+		assert.ok(/[\W]/.test(getRandomSpecialChar()));
 	});
 });
 
-Deno.test("syllables segment is one joined chunk of 2N chars", () => {
+test("syllables segment is one joined chunk of 2N chars", () => {
 	const out = getRandomHumanReadable({
 		...none,
 		syllablesCount: 4,
 		joinWith: false,
 	}) as string[];
-	assertEquals(out.length, 1);
-	assertEquals(out[0].length, 8);
+	assert.deepStrictEqual(out.length, 1);
+	assert.deepStrictEqual(out[0].length, 8);
 });
 
-Deno.test("randomizeCase option mixes case in the output", () => {
+test("randomizeCase option mixes case in the output", () => {
 	let mixed = false;
 	times(20, () => {
 		const s = getRandomHumanReadable({
@@ -129,34 +130,34 @@ Deno.test("randomizeCase option mixes case in the output", () => {
 		}) as string;
 		if (/[a-z]/.test(s) && /[A-Z]/.test(s)) mixed = true;
 	});
-	assert(mixed, "expected at least one mixed-case output across 20 trials");
+	assert.ok(mixed, "expected at least one mixed-case output across 20 trials");
 });
 
-Deno.test("capitalize option uppercases the first letter of each part", () => {
+test("capitalize option uppercases the first letter of each part", () => {
 	const g = createGenerator({
 		adjs: ["alpha"],
 		colors: ["red"],
 		nouns: ["thing"],
 	});
-	assertEquals(
+	assert.deepStrictEqual(
 		g.getRandomHumanReadable({ capitalize: true }),
 		"Alpha-Red-Thing-Thing",
 	);
-	assertEquals(
+	assert.deepStrictEqual(
 		g.getRandomHumanReadable({ capitalize: true, joinWith: "" }),
 		"AlphaRedThingThing",
 	);
-	assertEquals(g.getRandomHumanReadable({ capitalize: true, joinWith: false }), [
+	assert.deepStrictEqual(g.getRandomHumanReadable({ capitalize: true, joinWith: false }), [
 		"Alpha",
 		"Red",
 		"Thing",
 		"Thing",
 	]);
 	// off by default
-	assertEquals(g.getRandomHumanReadable(), "alpha-red-thing-thing");
+	assert.deepStrictEqual(g.getRandomHumanReadable(), "alpha-red-thing-thing");
 });
 
-Deno.test("capitalize option treats the syllables segment as one word", () => {
+test("capitalize option treats the syllables segment as one word", () => {
 	times(20, () => {
 		const s = getRandomHumanReadable({
 			...none,
@@ -165,11 +166,11 @@ Deno.test("capitalize option treats the syllables segment as one word", () => {
 			capitalize: true,
 			joinWith: "-",
 		}) as string;
-		assert(/^[A-Z][a-z]{7}-\d{2}$/.test(s), `Unexpected '${s}'`);
+		assert.ok(/^[A-Z][a-z]{7}-\d{2}$/.test(s), `Unexpected '${s}'`);
 	});
 });
 
-Deno.test("capitalize wins the first letter when combined with randomizeCase", () => {
+test("capitalize wins the first letter when combined with randomizeCase", () => {
 	let mixed = false;
 	times(20, () => {
 		const parts = getRandomHumanReadable({
@@ -179,15 +180,15 @@ Deno.test("capitalize wins the first letter when combined with randomizeCase", (
 			capitalize: true,
 			joinWith: false,
 		}) as string[];
-		for (const p of parts) assert(/^[A-Z]/.test(p), `Unexpected '${p}'`);
+		for (const p of parts) assert.ok(/^[A-Z]/.test(p), `Unexpected '${p}'`);
 		if (parts.some((p) => /[a-z]/.test(p) && /[A-Z]/.test(p.slice(1)))) mixed = true;
 	});
-	assert(mixed, "expected the rest of some word to still be random-cased");
+	assert.ok(mixed, "expected the rest of some word to still be random-cased");
 });
 
-Deno.test("capitalize tolerates empty words in custom lists", () => {
+test("capitalize tolerates empty words in custom lists", () => {
 	const g = createGenerator({ adjs: [""] });
-	assertEquals(
+	assert.deepStrictEqual(
 		g.getRandomHumanReadable({
 			...none,
 			adjCount: 2,
@@ -197,147 +198,147 @@ Deno.test("capitalize tolerates empty words in custom lists", () => {
 		"-",
 	);
 	// the sentence helper shares the same first-letter helper
-	assertEquals(g.getRandomSentence([{ ...none, adjCount: 1 }], 0).endsWith("."), true);
+	assert.deepStrictEqual(g.getRandomSentence([{ ...none, adjCount: 1 }], 0).endsWith("."), true);
 });
 
-Deno.test("joinWith: false returns array; joinWith: undefined uses default", () => {
+test("joinWith: false returns array; joinWith: undefined uses default", () => {
 	const arr = getRandomHumanReadable({ joinWith: false });
-	assert(Array.isArray(arr));
+	assert.ok(Array.isArray(arr));
 	const str = getRandomHumanReadable({ joinWith: undefined });
-	assertEquals(typeof str, "string");
-	assert((str as string).includes("-"));
+	assert.deepStrictEqual(typeof str, "string");
+	assert.ok((str as string).includes("-"));
 });
 
-Deno.test("invalid count inputs throw TypeError", () => {
-	assertThrows(
+test("invalid count inputs throw TypeError", () => {
+	assert.throws(
 		() => getRandomHumanReadable({ adjCount: Infinity }),
 		TypeError,
 	);
-	assertThrows(() => getRandomHumanReadable({ adjCount: NaN }), TypeError);
-	assertThrows(() => getRandomHumanReadable({ adjCount: -1 }), TypeError);
-	assertThrows(() => getRandomHumanReadable({ adjCount: 1.5 }), TypeError);
-	assertThrows(
+	assert.throws(() => getRandomHumanReadable({ adjCount: NaN }), TypeError);
+	assert.throws(() => getRandomHumanReadable({ adjCount: -1 }), TypeError);
+	assert.throws(() => getRandomHumanReadable({ adjCount: 1.5 }), TypeError);
+	assert.throws(
 		() => getRandomHumanReadable({ syllablesCount: -2 }),
 		TypeError,
 	);
 });
 
-Deno.test("invalid joinWith throws TypeError", () => {
-	assertThrows(
+test("invalid joinWith throws TypeError", () => {
+	assert.throws(
 		() => getRandomHumanReadable({ joinWith: null as unknown as false }),
 		TypeError,
 	);
-	assertThrows(
+	assert.throws(
 		() => getRandomHumanReadable({ joinWith: 0 as unknown as false }),
 		TypeError,
 	);
 });
 
-Deno.test("getRandomSentence covers both branches and validates probability", () => {
-	assertEquals(getRandomSentence([], 0).endsWith("."), true);
-	assert(/ (and|or) /.test(getRandomSentence([], 0)));
-	assertEquals(getRandomSentence([], 1).split(" ").length >= 1, true);
-	assert(!/ (and|or) /.test(getRandomSentence([], 1)));
-	assertThrows(() => getRandomSentence([], 1.1), RangeError);
-	assertThrows(() => getRandomSentence([], -0.1), RangeError);
-	assertThrows(
+test("getRandomSentence covers both branches and validates probability", () => {
+	assert.deepStrictEqual(getRandomSentence([], 0).endsWith("."), true);
+	assert.ok(/ (and|or) /.test(getRandomSentence([], 0)));
+	assert.deepStrictEqual(getRandomSentence([], 1).split(" ").length >= 1, true);
+	assert.ok(!/ (and|or) /.test(getRandomSentence([], 1)));
+	assert.throws(() => getRandomSentence([], 1.1), RangeError);
+	assert.throws(() => getRandomSentence([], -0.1), RangeError);
+	assert.throws(
 		() => getRandomSentence([], NaN as number),
 		RangeError,
 	);
 });
 
-Deno.test("getRandomParagraph validates min/max and probability", () => {
-	assertThrows(() => getRandomParagraph(5, 2), RangeError);
-	assertThrows(() => getRandomParagraph(-1, 3), TypeError);
-	assertThrows(() => getRandomParagraph(1, 1.5), TypeError);
-	assertThrows(() => getRandomParagraph(1, 5, 2), RangeError);
+test("getRandomParagraph validates min/max and probability", () => {
+	assert.throws(() => getRandomParagraph(5, 2), RangeError);
+	assert.throws(() => getRandomParagraph(-1, 3), TypeError);
+	assert.throws(() => getRandomParagraph(1, 1.5), TypeError);
+	assert.throws(() => getRandomParagraph(1, 5, 2), RangeError);
 	const single = getRandomParagraph(1, 1);
-	assert(single.endsWith("."));
+	assert.ok(single.endsWith("."));
 });
 
-Deno.test("custom rhrOptions are honored by getRandomSentence", () => {
+test("custom rhrOptions are honored by getRandomSentence", () => {
 	const s = getRandomSentence([{ ...none, adjCount: 0, nounsCount: 1 }], 1);
-	assertEquals(s.split(" ").length, 1);
+	assert.deepStrictEqual(s.split(" ").length, 1);
 });
 
-Deno.test("bias smoke: every sampled word exists in its source list", () => {
+test("bias smoke: every sampled word exists in its source list", () => {
 	times(200, () => {
-		assert(data.adjs.includes(getRandomAdj()));
-		assert(data.colors.includes(getRandomColor()));
-		assert(data.nouns.includes(getRandomNoun()));
+		assert.ok(data.adjs.includes(getRandomAdj()));
+		assert.ok(data.colors.includes(getRandomColor()));
+		assert.ok(data.nouns.includes(getRandomNoun()));
 	});
 });
 
-Deno.test("source word lists contain no duplicates", () => {
-	assertEquals(new Set(data.adjs).size, data.adjs.length);
-	assertEquals(new Set(data.colors).size, data.colors.length);
-	assertEquals(new Set(data.nouns).size, data.nouns.length);
+test("source word lists contain no duplicates", () => {
+	assert.deepStrictEqual(new Set(data.adjs).size, data.adjs.length);
+	assert.deepStrictEqual(new Set(data.colors).size, data.colors.length);
+	assert.deepStrictEqual(new Set(data.nouns).size, data.nouns.length);
 });
 
-Deno.test("createGenerator: custom rng makes output deterministic", () => {
+test("createGenerator: custom rng makes output deterministic", () => {
 	const g1 = createGenerator({ rng: mulberry32(42) });
 	const g2 = createGenerator({ rng: mulberry32(42) });
 	const seq1 = Array.from({ length: 20 }, () => g1.getRandomHumanReadable());
 	const seq2 = Array.from({ length: 20 }, () => g2.getRandomHumanReadable());
-	assertEquals(seq1, seq2);
+	assert.deepStrictEqual(seq1, seq2);
 	const g3 = createGenerator({ rng: mulberry32(43) });
 	const seq3 = Array.from({ length: 20 }, () => g3.getRandomHumanReadable());
-	assert(JSON.stringify(seq1) !== JSON.stringify(seq3));
+	assert.ok(JSON.stringify(seq1) !== JSON.stringify(seq3));
 });
 
-Deno.test("createGenerator: custom word lists are honored", () => {
+test("createGenerator: custom word lists are honored", () => {
 	const g = createGenerator({
 		adjs: ["alpha"],
 		colors: ["red"],
 		nouns: ["thing"],
 	});
-	assertEquals(g.getRandomAdj(), "alpha");
-	assertEquals(g.getRandomColor(), "red");
-	assertEquals(g.getRandomNoun(), "thing");
-	assertEquals(g.getRandomHumanReadable(), "alpha-red-thing-thing");
-	assertEquals(g.data.adjs, ["alpha"]);
+	assert.deepStrictEqual(g.getRandomAdj(), "alpha");
+	assert.deepStrictEqual(g.getRandomColor(), "red");
+	assert.deepStrictEqual(g.getRandomNoun(), "thing");
+	assert.deepStrictEqual(g.getRandomHumanReadable(), "alpha-red-thing-thing");
+	assert.deepStrictEqual(g.data.adjs, ["alpha"]);
 });
 
-Deno.test("createGenerator: empty lists rejected", () => {
-	assertThrows(() => createGenerator({ adjs: [] }), TypeError);
-	assertThrows(() => createGenerator({ colors: [] }), TypeError);
-	assertThrows(() => createGenerator({ nouns: [] }), TypeError);
-	assertThrows(
+test("createGenerator: empty lists rejected", () => {
+	assert.throws(() => createGenerator({ adjs: [] }), TypeError);
+	assert.throws(() => createGenerator({ colors: [] }), TypeError);
+	assert.throws(() => createGenerator({ nouns: [] }), TypeError);
+	assert.throws(
 		() => createGenerator({ rng: 123 as unknown as () => number }),
 		TypeError,
 	);
 });
 
-Deno.test("createGenerator: full surface is exposed and works", () => {
+test("createGenerator: full surface is exposed and works", () => {
 	const g = createGenerator({ rng: mulberry32(1) });
-	assert("aeiouy".includes(g.getRandomVowel()));
-	assert("bcdfghjklmnpqrstvwxz".includes(g.getRandomConsonant()));
-	assertEquals(g.getRandomSyllable().length, 2);
-	assert("0123456789".includes(g.getRandomDigit()));
-	assert(g.getRandomSpecialChar().length === 1);
-	assertEquals(g.randomizeCase("aaaa").length, 4);
-	assert(typeof g.getRandomSentence() === "string");
-	assert(typeof g.getRandomParagraph(1, 2) === "string");
+	assert.ok("aeiouy".includes(g.getRandomVowel()));
+	assert.ok("bcdfghjklmnpqrstvwxz".includes(g.getRandomConsonant()));
+	assert.deepStrictEqual(g.getRandomSyllable().length, 2);
+	assert.ok("0123456789".includes(g.getRandomDigit()));
+	assert.ok(g.getRandomSpecialChar().length === 1);
+	assert.deepStrictEqual(g.randomizeCase("aaaa").length, 4);
+	assert.ok(typeof g.getRandomSentence() === "string");
+	assert.ok(typeof g.getRandomParagraph(1, 2) === "string");
 });
 
-Deno.test("setRandomSource: swaps the default-generator rng deterministically", () => {
+test("setRandomSource: swaps the default-generator rng deterministically", () => {
 	const original = getRandomSource();
 	try {
 		const seeded = mulberry32(7);
 		setRandomSource(seeded);
-		assertEquals(getRandomSource(), seeded);
+		assert.deepStrictEqual(getRandomSource(), seeded);
 		setRandomSource(mulberry32(7));
 		const a = Array.from({ length: 5 }, () => getRandomAdj());
 		setRandomSource(mulberry32(7));
 		const b = Array.from({ length: 5 }, () => getRandomAdj());
-		assertEquals(a, b);
+		assert.deepStrictEqual(a, b);
 	} finally {
 		setRandomSource(original);
 	}
 });
 
-Deno.test("setRandomSource: rejects non-function", () => {
-	assertThrows(
+test("setRandomSource: rejects non-function", () => {
+	assert.throws(
 		() => setRandomSource(123 as unknown as () => number),
 		TypeError,
 	);
