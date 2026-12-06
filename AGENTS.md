@@ -2,11 +2,16 @@
 
 ## Quick Reference
 
-- **Stack**: Deno, TypeScript (zero runtime deps)
-- **Test**: `deno task test` | **Watch**: `deno task test:watch`
-- **Build npm**: `deno task npm:build` | **Publish**: `deno task publish`
-- **Playground**: `deno task playground:dev` (dev) | `deno task playground:build` (build)
-- **Format**: `deno fmt`
+- **Stack**: TypeScript (erasable-only), zero runtime deps, runtime-neutral (no runtime
+  APIs). Node LTS (`.node-version`) for tooling and tests; pnpm, `node:test`, `tsc`, Biome
+- **Registries**: npm gets `dist/` (manifest `package.json`, the version of record); JSR gets
+  the `.ts` source (manifest `jsr.json`, no version)
+- **Test**: `pnpm test` | **Watch**: `pnpm run test:watch` | **Coverage**: `pnpm run test:coverage`
+- **Gate**: `pnpm run ci` (typecheck + lint + test; what CI runs)
+- **Build npm**: `pnpm run build` (tsc → `dist/`) | **JSR dry run**: `pnpm run jsr:check`
+- **Playground**: `pnpm run playground:dev` (dev) | `pnpm run playground:build` (build)
+- **Format**: `pnpm run format` (Biome)
+- **Release**: `pnpm run rp` / `pnpm run rpm` (patch / minor; publishes npm + JSR; human action)
 
 ## Project Structure
 
@@ -18,12 +23,17 @@
   colors.ts                    — CSS color names list (129 items)
   nouns.ts                     — Nouns word list (1458 items, deduped)
 /tests
-  random-human-readable.test.ts — Runtime tests
-  types.test-d.ts              — Compile-time type assertions
+  random-human-readable.test.ts — Runtime tests (node:test)
+  types.test-d.ts              — Compile-time type assertions (checked by `pnpm run typecheck`)
 /scripts
-  build-npm.ts                 — NPM distribution builder
-/playground                    — Browser demo (https://rhr.meres.sk/)
-mcp.ts                         — MCP tool definitions (random-human-readable + paragraph)
+  gen-playground-version.ts    — Writes playground/src/version.generated.ts (gitignored)
+  gen-playground-theme.ts      — Regenerates playground/theme.css from design-tokens
+/playground                    — Browser demo (https://rhr.meres.sk/): src/main.ts → dist/bundle.js (committed)
+package.json                   — Manifest of record: version, npm exports, scripts, dev deps
+jsr.json                       — JSR manifest: exports, Deno lib, publish.include (no version)
+tsconfig.json                  — Type gate (src, tests, scripts; noEmit)
+tsconfig.build.json            — src → dist (ESM + .d.ts) for npm
+playground/tsconfig.json       — DOM-typed config for the playground (bundle --strict)
 ```
 
 ## Public API
@@ -71,6 +81,15 @@ interface Options {
 4. `joinWith: false` returns `string[]` instead of `string`
 5. Module-level exports are bound to a default generator created from the built-in word lists and `Math.random`. Both can be swapped via `setRandomSource()` (rng only) or replaced wholesale via `createGenerator()` (rng + lists).
 6. All count options validate to non-negative integers; `shorterSentenceProbability` validates to `[0, 1]`. Invalid input throws `TypeError`/`RangeError` rather than coercing.
+7. Runtime policy: Node at the keyboard, npm as the registry. No `Deno.*`, `Bun.*`, `jsr:` or
+   `npm:` specifiers in source, tests or scripts. The suite runs on Node (the gate) and on Deno
+   (`pnpm run test:deno`, via `jsr.json`), so tests use only `node:test` + `node:assert/strict`.
+8. Erasable TypeScript: no `enum`, `namespace`, constructor parameter properties; `import type`
+   for type-only imports; relative imports keep their `.ts` extension (`tsc` rewrites them to
+   `.js` for npm). Node strips types and never checks them: `pnpm run typecheck` is the only
+   type gate.
+9. Formatting: Biome (tabs, 4 wide, 90 columns, double quotes); manifests at 2 spaces. Vendored
+   `playground/reboot.css` and generated `playground/theme.css` are excluded.
 
 ## Validation Rules (enforced at runtime)
 
@@ -93,6 +112,6 @@ Explicit `undefined` for any option falls back to its default (does not throw).
 ## Before Making Changes
 
 - [ ] Check existing patterns in the implementation file
-- [ ] Run `deno task test` (must hit 100% branch coverage)
-- [ ] Run `deno fmt`
-- [ ] If word lists change: update counts in [README.md](./README.md), [API.md](./API.md), [mcp.ts](./mcp.ts), and this file
+- [ ] Run `pnpm run ci` and `pnpm run test:coverage` (must hit 100% branch coverage of `src/`)
+- [ ] Run `pnpm run format`
+- [ ] If word lists change: update counts in [README.md](./README.md), [API.md](./API.md), and this file

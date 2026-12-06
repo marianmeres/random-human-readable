@@ -1,0 +1,23 @@
+{
+  "name": "@marianmeres/random-human-readable",
+  "exports": "./src/mod.ts",
+  "compilerOptions": {
+    "lib": ["deno.window"]
+  },
+  "publish": {
+    "include": [
+      "src/**/*.ts",
+      "tests/**/*.ts",
+      "scripts/**/*.ts",
+      "playground/**",
+      "index.html",
+      "mcp-include.txt",
+      "README.md",
+      "API.md",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "LICENSE",
+      ".editorconfig"
+    ]
+  }
+}

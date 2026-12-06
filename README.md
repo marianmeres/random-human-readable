@@ -20,8 +20,8 @@ Playground: https://rhr.meres.sk/
 # npm
 npm install @marianmeres/random-human-readable
 
-# jsr
-deno add @marianmeres/random-human-readable
+# jsr (Deno)
+deno add jsr:@marianmeres/random-human-readable
 ```
 
 ## Main usage

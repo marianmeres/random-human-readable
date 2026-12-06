@@ -1,0 +1,12 @@
+{
+	// The playground is browser code: typed against the DOM, not Node. `pnpm run
+	// playground:build` checks it with this config (bundle --strict picks the nearest
+	// tsconfig.json); it stays out of the root type gate because it imports
+	// src/version.generated.ts, which only exists after `pnpm run playground:version`.
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"lib": ["es2024", "dom", "dom.iterable"],
+		"types": []
+	},
+	"include": ["src"]
+}

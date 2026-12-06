@@ -1,7 +1,28 @@
 node_modules/
-.idea
-.DS_Store
-.npm-dist
-tmp/*
+# root only: playground/dist/bundle.js is committed (the playground is served from the repo)
+/dist/
+*.tsbuildinfo
+
+.env
+.env.*
+!.env.example
+
+# pnpm's lockfile is the one committed; another installer must not add a second
+package-lock.json
+npm-shrinkwrap.json
+bun.lock
+bun.lockb
+yarn.lock
+deno.lock
+
+# written by `pnpm run playground:version` (the playground:* scripts run it first)
 playground/src/version.generated.ts
 
+tmp/*
+!tmp/.gitkeep
+*.log
+
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json

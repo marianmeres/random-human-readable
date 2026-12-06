@@ -1,0 +1,31 @@
+{
+	// Editor + `pnpm run typecheck` view: src, tests and scripts, no output. Node runs the
+	// source with its types stripped and never checks them, so this is the type gate. The
+	// playground is browser code with its own config (playground/tsconfig.json), checked
+	// by `pnpm run playground:build` (bundle --strict).
+	"compilerOptions": {
+		"target": "es2024",
+		// nothing in src/ needs the DOM lib: the library is runtime-neutral
+		"lib": ["es2024"],
+		"module": "nodenext",
+		"moduleResolution": "nodenext",
+		"types": ["node"],
+
+		"strict": true,
+		// noUncheckedIndexedAccess is off: Deno never had it, and the move off Deno
+		// changes no code
+		"noImplicitOverride": true,
+		"noFallthroughCasesInSwitch": true,
+		"skipLibCheck": true,
+
+		// erasable-only TS: what Node's type stripping can run unchanged
+		"verbatimModuleSyntax": true,
+		"erasableSyntaxOnly": true,
+		// imports keep their `.ts` extension in source; tsc rewrites them to `.js` on emit
+		"allowImportingTsExtensions": true,
+		"rewriteRelativeImportExtensions": true,
+
+		"noEmit": true
+	},
+	"include": ["src", "tests", "scripts"]
+}

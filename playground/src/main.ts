@@ -1,7 +1,3 @@
-/// <reference no-default-lib="true" />
-/// <reference lib="dom" />
-/// <reference lib="dom.iterable" />
-/// <reference lib="esnext" />
 /**
  * Playground app for `@marianmeres/random-human-readable`.
  *
@@ -10,10 +6,10 @@
  * and a single delegated listener tree (`delegate`). All wiring is torn down by
  * the view's `track()`-based lifecycle.
  *
- * This is browser code: the triple-slash lib references above type it against
- * the DOM (the repo's `deno.json` targets the Deno runtime for the library).
+ * This is browser code: `playground/tsconfig.json` types it against the DOM (the
+ * root `tsconfig.json` targets Node, for the library, its tests and scripts).
  *
- * Bundle with: `deno task playground:build` (→ `playground/dist/bundle.js`).
+ * Bundle with: `pnpm run playground:build` (→ `playground/dist/bundle.js`).
  */
 import {
 	computed,

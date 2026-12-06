@@ -1,0 +1,7 @@
+# esbuild (via @marianmeres/bundle, the playground bundler) works without its postinstall
+allowBuilds:
+  esbuild: false
+# pnpm 12 holds back versions under a day old. Our own packages are exempt, so a release
+# can be adopted down the chain the same day; every other scope stays gated.
+minimumReleaseAgeExclude:
+  - '@marianmeres/*'

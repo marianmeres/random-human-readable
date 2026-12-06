@@ -1,0 +1,80 @@
+{
+  "name": "@marianmeres/random-human-readable",
+  "version": "1.12.0",
+  "description": "Generate random but human-readable strings (adjective-color-noun-noun) from built-in English word lists, with syllables, digits, special chars, casing options, seedable rng and custom word lists. Also lorem-ipsum-like sentences and paragraphs.",
+  "license": "MIT",
+  "author": "Marian Meres",
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/mod.js",
+  "types": "./dist/mod.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/mod.d.ts",
+      "import": "./dist/mod.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "API.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marianmeres/random-human-readable.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marianmeres/random-human-readable/issues"
+  },
+  "homepage": "https://github.com/marianmeres/random-human-readable#readme",
+  "keywords": [
+    "random",
+    "human-readable",
+    "random-string",
+    "words",
+    "name-generator",
+    "slug",
+    "password",
+    "passphrase",
+    "lorem-ipsum",
+    "placeholder"
+  ],
+  "scripts": {
+    "build": "pnpm run clean && tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "test:watch": "node --test --watch \"tests/**/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-branches=100 \"tests/**/*.test.ts\"",
+    "test:deno": "deno test --no-lock --config jsr.json tests/",
+    "jsr:check": "deno publish --dry-run --allow-dirty --set-version \"$npm_package_version\"",
+    "ci": "pnpm run typecheck && pnpm run lint && pnpm test",
+    "prepublishOnly": "pnpm run ci && pnpm run build",
+    "playground:version": "node scripts/gen-playground-version.ts",
+    "playground:theme": "node scripts/gen-playground-theme.ts",
+    "playground:build": "pnpm run playground:version && bundle --root playground/src --entry main.ts --outdir playground/dist --strict --minify",
+    "playground:dev": "pnpm run playground:version && bundle --root playground/src --entry main.ts --outdir playground/dist --watch --watch-dir src",
+    "release": "npx --yes @marianmeres/release@^2.3.0 --before-bump \"pnpm run ci\" --before-commit \"pnpm run playground:build\"",
+    "publish:jsr": "pnpm run test:deno && deno publish --set-version \"$npm_package_version\"",
+    "publish:all": "pnpm publish && pnpm run publish:jsr",
+    "rp": "npm whoami >/dev/null && pnpm run release -y --before-push \"pnpm run publish:all\"",
+    "rpm": "npm whoami >/dev/null && pnpm run release minor -y --before-push \"pnpm run publish:all\""
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@marianmeres/bundle": "^1.0.0",
+    "@marianmeres/design-tokens": "^1.33.0",
+    "@marianmeres/vanilla": "^1.10.1",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}
