@@ -330,7 +330,7 @@ export const randomizeCase = (str: string): string => defaultGenerator.randomize
  */
 export const getRandomHumanReadable = <
 	Input extends Partial<Options> = Partial<Options>,
-	Output = Input["joinWith"] extends string | undefined ? string : string[],
+	Output = [Input["joinWith"]] extends [false] ? string[] : string,
 >(
 	options?: Input,
 ): Output => defaultGenerator.getRandomHumanReadable<Input, Output>(options);

@@ -15,8 +15,12 @@ const assertType = <_T extends true>(): void => {};
 // No args -> default joinWith "-" -> string
 {
 	const r = getRandomHumanReadable();
-	// @ts-expect-error -- known bug: the module-level `Output` default types this call
-	// as string[] (the generator's own default is right, see below)
+	assertType<Equals<typeof r, string>>();
+}
+
+// Options without joinWith -> default "-" -> string
+{
+	const r = getRandomHumanReadable({ adjCount: 2 });
 	assertType<Equals<typeof r, string>>();
 }
 
@@ -45,4 +49,6 @@ const assertType = <_T extends true>(): void => {};
 	assertType<Equals<typeof s, string>>();
 	const arr = g.getRandomHumanReadable({ joinWith: false });
 	assertType<Equals<typeof arr, string[]>>();
+	const o = g.getRandomHumanReadable({ adjCount: 2 });
+	assertType<Equals<typeof o, string>>();
 }
