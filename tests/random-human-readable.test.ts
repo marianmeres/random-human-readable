@@ -55,7 +55,9 @@ test("sanity check", () => {
 	assert.ok(data.nouns.includes(getRandomNoun()));
 	assert.deepStrictEqual(getRandomSyllable().length, 2);
 	assert.ok(/abcdefg/i.test(randomizeCase("abcdefg")));
-	assert.ok(randomizeCase("abcdefg") !== randomizeCase("abcdefg"));
+	// 64 letters: two random casings match once in 2^64 runs (7 letters did once in 128)
+	const letters = "abcdefgh".repeat(8);
+	assert.notStrictEqual(randomizeCase(letters), randomizeCase(letters));
 });
 
 test("main fn works", () => {
