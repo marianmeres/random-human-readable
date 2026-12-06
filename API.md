@@ -10,15 +10,15 @@ syllables, digits, and special characters.
 **Parameters:**
 
 - `options` (`Partial<Options>`, optional) — Configuration object:
-  - `adjCount` (non-negative integer) — Number of adjectives. Default: `1`
-  - `colorsCount` (non-negative integer) — Number of color names. Default: `1`
-  - `nounsCount` (non-negative integer) — Number of nouns. Default: `2`
-  - `syllablesCount` (non-negative integer) — Number of random syllables (joined as one segment). Default: `0`
-  - `digitsCount` (non-negative integer) — Number of random digits (joined as one segment). Default: `0`
-  - `specialCharsCount` (non-negative integer) — Number of random special characters (joined as one segment). Default: `0`
-  - `randomizeCase` (boolean) — Randomly upper/lowercase each character. Default: `false`
-  - `capitalize` (boolean) — Uppercase the first letter of each generated part. Applied after `randomizeCase`, so with both set every part starts uppercase and the rest stays random. Default: `false`
-  - `joinWith` (string | false) — Separator string, or `false` to return array. Default: `"-"`
+    - `adjCount` (non-negative integer) — Number of adjectives. Default: `1`
+    - `colorsCount` (non-negative integer) — Number of color names. Default: `1`
+    - `nounsCount` (non-negative integer) — Number of nouns. Default: `2`
+    - `syllablesCount` (non-negative integer) — Number of random syllables (joined as one segment). Default: `0`
+    - `digitsCount` (non-negative integer) — Number of random digits (joined as one segment). Default: `0`
+    - `specialCharsCount` (non-negative integer) — Number of random special characters (joined as one segment). Default: `0`
+    - `randomizeCase` (boolean) — Randomly upper/lowercase each character. Default: `false`
+    - `capitalize` (boolean) — Uppercase the first letter of each generated part. Applied after `randomizeCase`, so with both set every part starts uppercase and the rest stays random. Default: `false`
+    - `joinWith` (string | false) — Separator string, or `false` to return array. Default: `"-"`
 
 All count options are validated: passing a negative, fractional, `NaN`, or non-finite value throws `TypeError`. Passing an invalid `joinWith` (anything other than a `string` or `false`) throws `TypeError`. Explicit `undefined` for any option falls back to the default.
 
@@ -173,10 +173,10 @@ Creates a generator bound to custom word lists and/or a custom random source. Re
 **Parameters:**
 
 - `opts` (`GeneratorOptions`, optional):
-  - `adjs` (`readonly string[]`, optional) — Custom adjective list. Falls back to the built-in.
-  - `colors` (`readonly string[]`, optional) — Custom color list.
-  - `nouns` (`readonly string[]`, optional) — Custom noun list.
-  - `rng` (`() => number`, optional) — Custom random source returning `[0, 1)`. Falls back to `Math.random`.
+    - `adjs` (`readonly string[]`, optional) — Custom adjective list. Falls back to the built-in.
+    - `colors` (`readonly string[]`, optional) — Custom color list.
+    - `nouns` (`readonly string[]`, optional) — Custom noun list.
+    - `rng` (`() => number`, optional) — Custom random source returning `[0, 1)`. Falls back to `Math.random`.
 
 Empty word lists or non-function `rng` throw `TypeError`.
 

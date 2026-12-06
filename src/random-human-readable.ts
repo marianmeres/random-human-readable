@@ -1,6 +1,6 @@
 import { adjs as defaultAdjs } from "./adjs.ts";
-import { nouns as defaultNouns } from "./nouns.ts";
 import { colors as defaultColors } from "./colors.ts";
+import { nouns as defaultNouns } from "./nouns.ts";
 
 const vowels = "aeiouy".split("");
 const consonants = "bcdfghjklmnpqrstvwxz".split("");
@@ -19,9 +19,7 @@ const assertCount = (n: number, name: string): void => {
 
 const assertProbability = (p: number, name: string): void => {
 	if (typeof p !== "number" || !Number.isFinite(p) || p < 0 || p > 1) {
-		throw new RangeError(
-			`Expecting '${name}' to be a number in [0, 1], got: ${p}`,
-		);
+		throw new RangeError(`Expecting '${name}' to be a number in [0, 1], got: ${p}`);
 	}
 };
 
@@ -282,7 +280,7 @@ let defaultGenerator = createGenerator();
 let currentRng: () => number = Math.random;
 
 /** Returns the current random source used by the default module-level generator. */
-export const getRandomSource = (): () => number => currentRng;
+export const getRandomSource = (): (() => number) => currentRng;
 
 /**
  * Replaces the random source used by the default module-level generator.

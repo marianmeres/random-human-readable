@@ -76,8 +76,7 @@ const THEME_KEY = "rhr-playground-theme";
 /* ---- State (module-level: outlives any view) ------------------------------ */
 
 const initialOpts: Partial<Options> = { randomizeCase: false, capitalize: true };
-for (const s of SLIDERS)
-	(initialOpts as Record<string, number>)[s.key] = s.value;
+for (const s of SLIDERS) (initialOpts as Record<string, number>)[s.key] = s.value;
 
 const opts = observable<Partial<Options>>(initialOpts);
 // Bumped by "Refresh" to re-roll the results without changing the options.
@@ -102,13 +101,9 @@ const prefersDark = (): boolean =>
 const applyTheme = (dark: boolean): void => {
 	const root = document.documentElement;
 	root.classList.toggle("dark", dark);
-	const bg = getComputedStyle(root)
-		.getPropertyValue("--stuic-color-background")
-		.trim();
+	const bg = getComputedStyle(root).getPropertyValue("--stuic-color-background").trim();
 	if (bg) {
-		document
-			.querySelector('meta[name="theme-color"]')
-			?.setAttribute("content", bg);
+		document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
 	}
 };
 
@@ -129,9 +124,7 @@ const toggleTheme = (): void => {
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
 const clearCopied = (scope: ParentNode): void =>
-	scope
-		.querySelectorAll(".result.copied")
-		.forEach((e) => e.classList.remove("copied"));
+	scope.querySelectorAll(".result.copied").forEach((e) => e.classList.remove("copied"));
 
 // Fallback for non-secure contexts (e.g. a plain-IP http LAN address) where
 // the async Clipboard API is unavailable. Selects the iOS-friendly way, since
@@ -213,8 +206,7 @@ const app = createView((track) => {
 				valueOf[def.key].textContent = v;
 				if (inputOf[def.key].value !== v) inputOf[def.key].value = v;
 			}
-			for (const key of FLAGS)
-				(r[key] as HTMLInputElement).checked = !!o[key];
+			for (const key of FLAGS) (r[key] as HTMLInputElement).checked = !!o[key];
 		}),
 	);
 

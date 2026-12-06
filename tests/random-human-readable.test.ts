@@ -20,10 +20,10 @@ import {
 } from "../src/random-human-readable.ts";
 
 // Small deterministic PRNG (mulberry32) used to verify rng injection.
-const mulberry32 = (seed: number): () => number => {
+const mulberry32 = (seed: number): (() => number) => {
 	let s = seed >>> 0;
 	return () => {
-		s = (s + 0x6D2B79F5) >>> 0;
+		s = (s + 0x6d2b79f5) >>> 0;
 		let t = s;
 		t = Math.imul(t ^ (t >>> 15), t | 1);
 		t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
@@ -79,9 +79,7 @@ test("get sentence", () => {
 
 test("digits", () => {
 	assert.ok(
-		/^\d{3}$/.test(
-			getRandomHumanReadable({ ...none, digitsCount: 3 }) as string,
-		),
+		/^\d{3}$/.test(getRandomHumanReadable({ ...none, digitsCount: 3 }) as string),
 	);
 });
 
@@ -147,12 +145,10 @@ test("capitalize option uppercases the first letter of each part", () => {
 		g.getRandomHumanReadable({ capitalize: true, joinWith: "" }),
 		"AlphaRedThingThing",
 	);
-	assert.deepStrictEqual(g.getRandomHumanReadable({ capitalize: true, joinWith: false }), [
-		"Alpha",
-		"Red",
-		"Thing",
-		"Thing",
-	]);
+	assert.deepStrictEqual(
+		g.getRandomHumanReadable({ capitalize: true, joinWith: false }),
+		["Alpha", "Red", "Thing", "Thing"],
+	);
 	// off by default
 	assert.deepStrictEqual(g.getRandomHumanReadable(), "alpha-red-thing-thing");
 });
@@ -198,7 +194,10 @@ test("capitalize tolerates empty words in custom lists", () => {
 		"-",
 	);
 	// the sentence helper shares the same first-letter helper
-	assert.deepStrictEqual(g.getRandomSentence([{ ...none, adjCount: 1 }], 0).endsWith("."), true);
+	assert.deepStrictEqual(
+		g.getRandomSentence([{ ...none, adjCount: 1 }], 0).endsWith("."),
+		true,
+	);
 });
 
 test("joinWith: false returns array; joinWith: undefined uses default", () => {
@@ -210,17 +209,11 @@ test("joinWith: false returns array; joinWith: undefined uses default", () => {
 });
 
 test("invalid count inputs throw TypeError", () => {
-	assert.throws(
-		() => getRandomHumanReadable({ adjCount: Infinity }),
-		TypeError,
-	);
+	assert.throws(() => getRandomHumanReadable({ adjCount: Infinity }), TypeError);
 	assert.throws(() => getRandomHumanReadable({ adjCount: NaN }), TypeError);
 	assert.throws(() => getRandomHumanReadable({ adjCount: -1 }), TypeError);
 	assert.throws(() => getRandomHumanReadable({ adjCount: 1.5 }), TypeError);
-	assert.throws(
-		() => getRandomHumanReadable({ syllablesCount: -2 }),
-		TypeError,
-	);
+	assert.throws(() => getRandomHumanReadable({ syllablesCount: -2 }), TypeError);
 });
 
 test("invalid joinWith throws TypeError", () => {
@@ -241,10 +234,7 @@ test("getRandomSentence covers both branches and validates probability", () => {
 	assert.ok(!/ (and|or) /.test(getRandomSentence([], 1)));
 	assert.throws(() => getRandomSentence([], 1.1), RangeError);
 	assert.throws(() => getRandomSentence([], -0.1), RangeError);
-	assert.throws(
-		() => getRandomSentence([], NaN as number),
-		RangeError,
-	);
+	assert.throws(() => getRandomSentence([], NaN as number), RangeError);
 });
 
 test("getRandomParagraph validates min/max and probability", () => {
@@ -338,8 +328,5 @@ test("setRandomSource: swaps the default-generator rng deterministically", () =>
 });
 
 test("setRandomSource: rejects non-function", () => {
-	assert.throws(
-		() => setRandomSource(123 as unknown as () => number),
-		TypeError,
-	);
+	assert.throws(() => setRandomSource(123 as unknown as () => number), TypeError);
 });
