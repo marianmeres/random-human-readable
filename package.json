@@ -1,6 +1,6 @@
 {
   "name": "@marianmeres/random-human-readable",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Generate random but human-readable strings (adjective-color-noun-noun) from built-in English word lists, with syllables, digits, special chars, casing options, seedable rng and custom word lists. Also lorem-ipsum-like sentences and paragraphs.",
   "license": "MIT",
   "author": "Marian Meres",
