@@ -69,16 +69,84 @@ const SLIDERS: SliderDef[] = [
 /** The boolean switches. Each key is also its checkbox's `data-ref`. */
 const FLAGS: (keyof Options)[] = ["randomizeCase", "capitalize"];
 
+/**
+ * The `joinWith` choices, in display order; the first is the library's default. Built
+ * as `<option>`s here rather than in the markup, so the blank values (a space, the
+ * empty string) stay exact and get a readable label.
+ */
+const JOINERS: { value: string; label: string }[] = [
+	{ value: "-", label: "- (hyphen)" },
+	{ value: "_", label: "_ (underscore)" },
+	{ value: " ", label: "space" },
+	{ value: "", label: "nothing" },
+];
+
 const RESULT_COUNT = 10;
 /** Must match the literal in the anti-FOUC inline script in index.html. */
 const THEME_KEY = "rhr-playground-theme";
+/** The options that differ from DEFAULTS, as JSON. */
+const OPTS_KEY = "rhr-playground-options";
+
+/** What the playground starts with, and what "reset to defaults" restores. */
+const DEFAULTS: Readonly<Record<string, unknown>> = Object.freeze({
+	randomizeCase: false,
+	capitalize: true,
+	joinWith: JOINERS[0].value,
+	...Object.fromEntries(SLIDERS.map((s) => [s.key, s.value])),
+});
+
+/* ---- Persistence: the options survive a reload ------------------------------
+ * Only the options that differ from DEFAULTS are stored, so a default changed in
+ * a later version reaches everyone who never touched that option. A stored value
+ * its control can no longer show (a slider range or the joiner list changed since)
+ * is dropped, and that option falls back to its default. Storage that is blocked,
+ * full or holds garbage is never an error: the options just aren't remembered. */
+
+const isValidOpt = (key: string, v: unknown): boolean => {
+	const slider = SLIDERS.find((s) => s.key === key);
+	if (slider) {
+		return (
+			Number.isInteger(v) &&
+			(v as number) >= slider.min &&
+			(v as number) <= slider.max
+		);
+	}
+	if ((FLAGS as string[]).includes(key)) return typeof v === "boolean";
+	if (key === "joinWith") return JOINERS.some((j) => j.value === v);
+	return false;
+};
+
+const changedOpts = (o: Partial<Options>): Record<string, unknown> =>
+	Object.fromEntries(Object.entries(o).filter(([k, v]) => v !== DEFAULTS[k]));
+
+const loadOpts = (): Partial<Options> => {
+	const out: Record<string, unknown> = { ...DEFAULTS };
+	try {
+		const stored = JSON.parse(localStorage.getItem(OPTS_KEY) ?? "{}");
+		for (const [k, v] of Object.entries(stored)) if (isValidOpt(k, v)) out[k] = v;
+	} catch {
+		/* blocked storage or bad JSON: defaults */
+	}
+	return out as Partial<Options>;
+};
+
+const saveOpts = (o: Partial<Options>): void => {
+	const changed = changedOpts(o);
+	try {
+		if (Object.keys(changed).length) {
+			localStorage.setItem(OPTS_KEY, JSON.stringify(changed));
+		} else {
+			localStorage.removeItem(OPTS_KEY);
+		}
+	} catch {
+		/* blocked or full storage: not remembered */
+	}
+};
 
 /* ---- State (module-level: outlives any view) ------------------------------ */
 
-const initialOpts: Partial<Options> = { randomizeCase: false, capitalize: true };
-for (const s of SLIDERS) (initialOpts as Record<string, number>)[s.key] = s.value;
-
-const opts = observable<Partial<Options>>(initialOpts);
+const opts = observable<Partial<Options>>(loadOpts());
+opts.subscribe(saveOpts);
 // Bumped by "Refresh" to re-roll the results without changing the options.
 const nonce = observable(0);
 
@@ -197,7 +265,12 @@ const app = createView((track) => {
 		r.controls.appendChild(ctl);
 	}
 
-	// One-directional sync: opts → DOM (value labels, slider positions, switches).
+	const joinWith = r.joinWith as HTMLSelectElement;
+	for (const j of JOINERS) joinWith.add(new Option(j.label, j.value));
+
+	// One-directional sync: opts → DOM (value labels, slider positions, switches, joiner,
+	// and the reset link, which takes no room from the layout while there is nothing to
+	// reset: `visibility`, not `hidden`).
 	track(
 		reactTo([opts], () => {
 			const o = opts.get() as Record<string, number | boolean>;
@@ -207,6 +280,9 @@ const app = createView((track) => {
 				if (inputOf[def.key].value !== v) inputOf[def.key].value = v;
 			}
 			for (const key of FLAGS) (r[key] as HTMLInputElement).checked = !!o[key];
+			joinWith.value = String(o.joinWith);
+			const atDefaults = Object.keys(changedOpts(o)).length === 0;
+			r.reset.style.visibility = atDefaults ? "hidden" : "";
 		}),
 	);
 
@@ -240,7 +316,12 @@ const app = createView((track) => {
 				const { dataset, checked } = input as HTMLInputElement;
 				opts.update((o) => ({ ...o, [dataset.ref!]: checked }));
 			},
+			setJoinWith: (_e, select) => {
+				const { value } = select as HTMLSelectElement;
+				opts.update((o) => ({ ...o, joinWith: value }));
+			},
 			refresh: () => nonce.update((n) => n + 1),
+			reset: () => opts.set({ ...DEFAULTS } as Partial<Options>),
 			toggleTheme: () => toggleTheme(),
 			copy: (_e, btn) => copy(btn),
 		}),

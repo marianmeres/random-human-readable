@@ -169,6 +169,18 @@
 				accent-color: var(--stuic-color-primary);
 				cursor: pointer;
 			}
+			/* 1rem, not smaller: iOS zooms the page into a smaller focused select. */
+			.switch select {
+				font: inherit;
+				font-size: 1rem;
+				min-height: 2.25rem;
+				padding: 0.25rem 0.5rem;
+				border: 1px solid var(--stuic-color-border);
+				border-radius: 0.4rem;
+				background: var(--stuic-color-surface);
+				color: var(--stuic-color-surface-foreground);
+				cursor: pointer;
+			}
 
 			.btn {
 				font: inherit;
@@ -187,6 +199,28 @@
 			}
 			.btn:active {
 				background: var(--stuic-color-primary-active);
+			}
+			.buttons {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+			}
+			/* Subtle on purpose: a text link, shown only once an option differs. */
+			.btn-link {
+				font: inherit;
+				font-size: 0.875rem;
+				min-height: 2.75rem;
+				padding: 0.5rem 0.75rem;
+				border: 0;
+				border-radius: 0.5rem;
+				background: none;
+				color: var(--stuic-color-muted-foreground);
+				text-decoration: underline;
+				text-underline-offset: 0.2em;
+				cursor: pointer;
+			}
+			.btn-link:hover {
+				color: var(--stuic-color-foreground);
 			}
 
 			.results {
@@ -259,7 +293,15 @@
 				text-decoration: underline;
 			}
 
-			:where(.result, .btn, .theme-toggle, .control input, .switch input):focus-visible {
+			:where(
+					.result,
+					.btn,
+					.btn-link,
+					.theme-toggle,
+					.control input,
+					.switch input,
+					.switch select
+				):focus-visible {
 				outline: 2px solid var(--stuic-color-primary);
 				outline-offset: 2px;
 			}
@@ -316,10 +358,25 @@
 							/>
 							<span>capitalize words</span>
 						</label>
+						<label class="switch">
+							<span>join with</span>
+							<select
+								data-ref="joinWith"
+								data-on="change:setJoinWith"
+							></select>
+						</label>
 					</div>
-					<button type="button" class="btn" data-on="click:refresh">
-						Refresh
-					</button>
+					<div class="buttons">
+						<button
+							type="button"
+							class="btn-link"
+							data-ref="reset"
+							data-on="click:reset"
+						>reset to defaults</button>
+						<button type="button" class="btn" data-on="click:refresh">
+							Refresh
+						</button>
+					</div>
 				</div>
 
 				<ul class="results" data-ref="results" aria-label="Generated strings"></ul>
@@ -328,8 +385,9 @@
 				</p>
 
 				<footer class="info">
-					Tap any result to copy it to your clipboard. All values are
-					generated locally in your browser and never leave it. Author
+					Tap any result to copy it to your clipboard. Your options are
+					remembered in this browser. All values are generated locally in
+					your browser and never leave it. Author
 					<a href="mailto:marian@meres.sk">marian@meres.sk</a>.
 					<span data-ref="version"></span>
 				</footer>
@@ -354,7 +412,7 @@
 
 		<div id="app"></div>
 
-		<script type="module" src="./dist/bundle.js"></script>
+		<script type="module" src="./dist/bundle.js?v=616fbcf3"></script>
 
 		<!-- Google tag (gtag.js) -->
 		<script

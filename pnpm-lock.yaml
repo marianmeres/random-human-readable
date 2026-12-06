@@ -189,8 +189,8 @@ importers:
         specifier: ^2.6.10
         version: 2.6.10
       '@marianmeres/bundle':
-        specifier: ^1.0.0
-        version: 1.0.0(typescript@7.0.2)
+        specifier: ^1.2.0
+        version: 1.2.0(typescript@7.0.2)
       '@marianmeres/design-tokens':
         specifier: ^1.33.0
         version: 1.33.0
@@ -431,8 +431,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@marianmeres/bundle@1.0.0':
-    resolution: {integrity: sha512-z0TXIvNI+kzdwsVMcVa2iA9QBeemRk6WrCTgkNWrKrrvkNHkB7geSCgWVYPmerzlXyEPBUwMtUfICGseAvkVHA==}
+  '@marianmeres/bundle@1.2.0':
+    resolution: {integrity: sha512-BpRkeAoZS94n/p/Jcy02tPyjesfu/Kh2uGELR2jRK0E7A/SAX8KyIeqKAoksZf62JFtib6fPYN9EC3nC2rU/3Q==}
     engines: {node: '>=24.12'}
     hasBin: true
     peerDependencies:
@@ -706,7 +706,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@marianmeres/bundle@1.0.0(typescript@7.0.2)':
+  '@marianmeres/bundle@1.2.0(typescript@7.0.2)':
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:

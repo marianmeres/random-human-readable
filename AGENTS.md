@@ -7,9 +7,12 @@
 - **Registries**: npm gets `dist/` (manifest `package.json`, the version of record); JSR gets
   the `.ts` source (manifest `jsr.json`, no version)
 - **Test**: `pnpm test` | **Watch**: `pnpm run test:watch` | **Coverage**: `pnpm run test:coverage`
-- **Gate**: `pnpm run ci` (typecheck + lint + test; what CI runs)
+- **Gate**: `pnpm run ci` (typecheck + lint + test + playground stamp check; what CI runs)
 - **Build npm**: `pnpm run build` (tsc → `dist/`) | **JSR dry run**: `pnpm run jsr:check`
-- **Playground**: `pnpm run playground:dev` (dev) | `pnpm run playground:build` (build)
+- **Playground**: `pnpm run playground:dev` (dev, does not stamp) | `pnpm run playground:build`
+  (`@marianmeres/bundle` → `playground/dist/bundle.js`, committed; `--stamp` sets the page's
+  `<script src>` to `./dist/bundle.js?v=<hash>`, so a deploy changes the URL only when the
+  bundle changed) | `pnpm run playground:check` (`--stamp-check`: page and bundle agree)
 - **Format**: `pnpm run format` (Biome)
 - **Release**: `pnpm run rp` / `pnpm run rpm` (patch / minor; publishes npm + JSR; human action)
 
@@ -115,3 +118,7 @@ Explicit `undefined` for any option falls back to its default (does not throw).
 - [ ] Run `pnpm run ci` and `pnpm run test:coverage` (must hit 100% branch coverage of `src/`)
 - [ ] Run `pnpm run format`
 - [ ] If word lists change: update counts in [README.md](./README.md), [API.md](./API.md), and this file
+- [ ] If the playground changes: `pnpm run playground:build` before committing, so the
+      committed `playground/dist/bundle.js` and its `?v=` stamp in `playground/index.html` agree
+      (`pnpm run ci` fails otherwise, in `playground:check`; `playground:dev` rewrites the
+      bundle without stamping)
