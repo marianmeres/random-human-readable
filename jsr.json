@@ -18,6 +18,7 @@
       "CLAUDE.md",
       "LICENSE",
       ".editorconfig"
-    ]
+    ],
+    "exclude": ["src/bin.ts", "src/cli.ts", "tests/cli.test.ts"]
   }
 }

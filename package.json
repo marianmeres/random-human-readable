@@ -1,7 +1,7 @@
 {
   "name": "@marianmeres/random-human-readable",
   "version": "1.13.0",
-  "description": "Generate random but human-readable strings (adjective-color-noun-noun) from built-in English word lists, with syllables, digits, special chars, casing options, seedable rng and custom word lists. Also lorem-ipsum-like sentences and paragraphs.",
+  "description": "Generate random but human-readable strings (adjective-color-noun-noun) from built-in English word lists, with syllables, digits, special chars, casing options, seedable rng and custom word lists. Also lorem-ipsum-like sentences and paragraphs. Library and CLI.",
   "license": "MIT",
   "author": "Marian Meres",
   "type": "module",
@@ -12,6 +12,9 @@
   "sideEffects": false,
   "main": "./dist/mod.js",
   "types": "./dist/mod.d.ts",
+  "bin": {
+    "random-human-readable": "./dist/bin.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/mod.d.ts",
@@ -44,7 +47,8 @@
     "password",
     "passphrase",
     "lorem-ipsum",
-    "placeholder"
+    "placeholder",
+    "cli"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -55,7 +59,7 @@
     "test": "node --test \"tests/**/*.test.ts\"",
     "test:watch": "node --test --watch \"tests/**/*.test.ts\"",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-branches=100 \"tests/**/*.test.ts\"",
-    "test:deno": "deno test --no-lock --config jsr.json tests/",
+    "test:deno": "deno test --no-lock --config jsr.json --ignore=tests/cli.test.ts tests/",
     "jsr:check": "deno publish --dry-run --allow-dirty --set-version \"$npm_package_version\"",
     "ci": "pnpm run typecheck && pnpm run lint && pnpm test && pnpm run playground:check",
     "prepublishOnly": "pnpm run ci && pnpm run build",

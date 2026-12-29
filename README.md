@@ -24,6 +24,12 @@ npm install @marianmeres/random-human-readable
 deno add jsr:@marianmeres/random-human-readable
 ```
 
+Or run it without installing, see [CLI](#cli):
+
+```bash
+npx @marianmeres/random-human-readable
+```
+
 ## Main usage
 
 ```javascript
@@ -87,6 +93,38 @@ You may get something like this:
 ```
 shRiLLing-helPLESs-Tiny-jollY-ScrawNy-KHAki-PRiEsT-ZIFuvACy
 ```
+
+## CLI
+
+The npm package ships a `random-human-readable` binary, for the terminal, shell scripts and
+coding agents. Results go to stdout, one per line, with nothing else around them:
+
+```bash
+npx @marianmeres/random-human-readable
+# fit-transparent-mouse-phrase
+
+npx @marianmeres/random-human-readable -n 3 --colors 0 --nouns 1
+# chubby-year
+# wooden-profit
+# refined-policy
+
+# a password
+npx @marianmeres/random-human-readable --capitalize --digits 2 --special-chars 1
+
+# reproducible, as a JSON array of strings
+npx @marianmeres/random-human-readable -n 3 --seed 42 --json
+
+# lorem ipsum alternative
+npx @marianmeres/random-human-readable sentence
+npx @marianmeres/random-human-readable paragraph --min-sentences 3
+```
+
+Without `--seed` the CLI draws from a cryptographically secure source (Web Crypto), unlike
+the library, whose default is `Math.random`. Invalid arguments exit with code `2`, a message
+on stderr and nothing on stdout.
+
+In scripts and agents use `npx --yes …`, so that npx never stops to ask before the first
+download. All options are in [API.md](API.md#cli) and in `--help`.
 
 ## Other exposed internals
 

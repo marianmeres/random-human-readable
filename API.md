@@ -1,5 +1,73 @@
 # API
 
+- [CLI](#cli)
+- [Functions](#functions)
+- [Constants](#constants)
+- [Types](#types)
+
+## CLI
+
+```
+npx @marianmeres/random-human-readable [command] [options]
+```
+
+The binary is called `random-human-readable` once the package is installed. It ships with the
+npm package only, not with the JSR one.
+
+| Command     | Generates                    | Library equivalent       |
+| ----------- | ---------------------------- | ------------------------ |
+| _(none)_    | Words joined into one string | `getRandomHumanReadable` |
+| `sentence`  | A placeholder sentence       | `getRandomSentence`      |
+| `paragraph` | A placeholder paragraph      | `getRandomParagraph`     |
+
+Options for every command:
+
+| Option              | Does                                                                            |
+| ------------------- | ------------------------------------------------------------------------------- |
+| `-n`, `--count <n>` | How many results to generate. Default: `1`                                      |
+| `--json`            | Print a JSON array of strings (an array even for one result)                    |
+| `--seed <n>`        | Reproducible output, integer from `0` to `4294967295`. Never use it for secrets |
+| `--version`         | Print the version                                                               |
+| `-h`, `--help`      | Show the usage                                                                  |
+
+Options without a command:
+
+| Option                | Library option      | Default |
+| --------------------- | ------------------- | ------- |
+| `--adj <n>`           | `adjCount`          | `1`     |
+| `--colors <n>`        | `colorsCount`       | `1`     |
+| `--nouns <n>`         | `nounsCount`        | `2`     |
+| `--syllables <n>`     | `syllablesCount`    | `0`     |
+| `--digits <n>`        | `digitsCount`       | `0`     |
+| `--special-chars <n>` | `specialCharsCount` | `0`     |
+| `--join-with <str>`   | `joinWith`          | `"-"`   |
+| `--capitalize`        | `capitalize`        | off     |
+| `--randomize-case`    | `randomizeCase`     | off     |
+
+Options for `paragraph`:
+
+| Option                | Does                           |
+| --------------------- | ------------------------------ |
+| `--min-sentences <n>` | Fewest sentences. Default: `1` |
+| `--max-sentences <n>` | Most sentences. Default: `5`   |
+
+**Output:** one result per line on stdout, or one JSON array with `--json`. No banner, no
+colors.
+
+**Exit codes:** `0` success, `2` invalid arguments (message on stderr, nothing on stdout). An
+option that belongs to another command, and word counts that are all `0`, are invalid too.
+
+**Randomness:** Web Crypto by default. With `--seed` it is mulberry32: the same seed, options
+and package version give the same output. A release that changes the word lists changes it.
+
+**Separator starting with a dash:** write it with `=`, as in `--join-with=--` (a single `-` is
+fine either way).
+
+Custom word lists, and the parts as an array (`joinWith: false`), are available in the library
+only.
+
+---
+
 ## Functions
 
 ### `getRandomHumanReadable(options?)`
