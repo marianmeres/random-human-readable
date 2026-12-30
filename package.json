@@ -75,11 +75,11 @@
     "rpm": "npm whoami >/dev/null && pnpm run release minor -y --before-push \"pnpm run publish:all\""
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.10",
+    "@biomejs/biome": "^2.6.12",
     "@marianmeres/bundle": "^1.2.0",
     "@marianmeres/design-tokens": "^1.33.0",
     "@marianmeres/vanilla": "^1.10.1",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }
