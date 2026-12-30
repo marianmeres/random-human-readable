@@ -41,7 +41,7 @@ const header = `/*
  */
 `;
 
-const css = header + generateThemedCss(schema, PREFIX) + "\n";
+const css = `${header}${generateThemedCss(schema, PREFIX)}\n`;
 
 writeFileSync(new URL("../playground/theme.css", import.meta.url), css);
 console.log(`playground theme → ${themeName} (prefix "${PREFIX}", with reboot bridge)`);

@@ -191,8 +191,10 @@ const toggleTheme = (): void => {
 
 let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
-const clearCopied = (scope: ParentNode): void =>
-	scope.querySelectorAll(".result.copied").forEach((e) => e.classList.remove("copied"));
+const clearCopied = (scope: ParentNode): void => {
+	for (const e of scope.querySelectorAll(".result.copied"))
+		e.classList.remove("copied");
+};
 
 // Fallback for non-secure contexts (e.g. a plain-IP http LAN address) where
 // the async Clipboard API is unavailable. Selects the iOS-friendly way, since
@@ -246,7 +248,7 @@ const app = createView((track) => {
 
 	// Build the sliders from the template; remember their value/input nodes so
 	// the opts -> DOM sync below can address them without re-querying.
-	const valueOf: Record<string, HTMLElement> = {};
+	const outputOf: Record<string, HTMLElement> = {};
 	const inputOf: Record<string, HTMLInputElement> = {};
 	for (const def of SLIDERS) {
 		const ctl = fromTemplate("tpl-control");
@@ -260,7 +262,7 @@ const app = createView((track) => {
 		input.value = String(def.value);
 		input.dataset.key = def.key;
 		if (def.muted) ctl.classList.add("control--muted");
-		valueOf[def.key] = cr.value;
+		outputOf[def.key] = cr.value;
 		inputOf[def.key] = input;
 		r.controls.appendChild(ctl);
 	}
@@ -276,7 +278,7 @@ const app = createView((track) => {
 			const o = opts.get() as Record<string, number | boolean>;
 			for (const def of SLIDERS) {
 				const v = String(o[def.key] as number);
-				valueOf[def.key].textContent = v;
+				outputOf[def.key].textContent = v;
 				if (inputOf[def.key].value !== v) inputOf[def.key].value = v;
 			}
 			for (const key of FLAGS) (r[key] as HTMLInputElement).checked = !!o[key];
@@ -296,8 +298,7 @@ const app = createView((track) => {
 			if (allEmpty) return;
 			for (const str of list) {
 				const li = fromTemplate("tpl-result");
-				const btn = li.querySelector<HTMLElement>(".result")!;
-				btn.textContent = str;
+				refs(li).result.textContent = str;
 				r.results.appendChild(li);
 			}
 		}),
@@ -307,14 +308,18 @@ const app = createView((track) => {
 	track(
 		delegate(el, {
 			setCount: (_e, input) => {
-				const key = (input as HTMLInputElement).dataset.key!;
-				const v = parseInt((input as HTMLInputElement).value, 10);
+				const { dataset, value } = input as HTMLInputElement;
+				const { key } = dataset;
+				if (!key) return;
+				const v = parseInt(value, 10);
 				if (v === (opts.get() as Record<string, number>)[key]) return; // no-op
 				opts.update((o) => ({ ...o, [key]: v }));
 			},
 			setFlag: (_e, input) => {
 				const { dataset, checked } = input as HTMLInputElement;
-				opts.update((o) => ({ ...o, [dataset.ref!]: checked }));
+				const { ref } = dataset;
+				if (!ref) return;
+				opts.update((o) => ({ ...o, [ref]: checked }));
 			},
 			setJoinWith: (_e, select) => {
 				const { value } = select as HTMLSelectElement;
@@ -332,4 +337,6 @@ const app = createView((track) => {
 	return { el };
 });
 
-document.getElementById("app")!.appendChild(app.el!);
+const root = document.getElementById("app");
+if (!root) throw new Error("The page has no #app element.");
+root.appendChild(app.el);

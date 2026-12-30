@@ -33,7 +33,7 @@ const mulberry32 = (seed: number): (() => number) => {
 
 const times = (n: number, cb: () => void) => {
 	n = Math.abs(n);
-	if (isNaN(n)) throw new TypeError(`Expecting number`);
+	if (Number.isNaN(n)) throw new TypeError(`Expecting number`);
 	while (n-- > 0) cb();
 };
 

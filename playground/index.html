@@ -32,11 +32,10 @@
 		-->
 		<script>
 			try {
-				var k = "rhr-playground-theme";
-				var s = localStorage.getItem(k);
-				var d = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+				const s = localStorage.getItem("rhr-playground-theme");
+				const d = s ? s === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
 				document.documentElement.classList.toggle("dark", d);
-			} catch (e) {}
+			} catch {}
 		</script>
 
 		<style>
@@ -47,7 +46,6 @@
 				color-scheme: dark;
 			}
 			body {
-				min-height: 100vh;
 				min-height: 100dvh;
 			}
 
@@ -70,7 +68,7 @@
 				font-weight: 600;
 				line-height: 1.3;
 			}
-			.app-header h1 a {
+			.app-header a {
 				color: inherit;
 				text-decoration: none;
 			}
@@ -397,6 +395,7 @@
 		<template id="tpl-control">
 			<div class="control">
 				<div class="control-head">
+					<!-- biome-ignore lint/a11y/noLabelWithoutControl: main.ts sets its text and `for` -->
 					<label data-ref="label"></label>
 					<output class="value" data-ref="value"></output>
 				</div>
@@ -406,13 +405,18 @@
 
 		<template id="tpl-result">
 			<li>
-				<button type="button" class="result" data-on="click:copy"></button>
+				<button
+					type="button"
+					class="result"
+					data-ref="result"
+					data-on="click:copy"
+				></button>
 			</li>
 		</template>
 
 		<div id="app"></div>
 
-		<script type="module" src="./dist/bundle.js?v=e98cb74a"></script>
+		<script type="module" src="./dist/bundle.js?v=75a1322f"></script>
 
 		<!-- Google tag (gtag.js) -->
 		<script
@@ -422,6 +426,7 @@
 		<script>
 			window.dataLayer = window.dataLayer || [];
 			function gtag() {
+				// biome-ignore lint/complexity/noArguments: gtag.js ignores plain arrays
 				dataLayer.push(arguments);
 			}
 			gtag("js", new Date());

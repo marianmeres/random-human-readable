@@ -234,7 +234,7 @@ export const createGenerator = (opts: GeneratorOptions = {}): Generator => {
 			}) as string;
 
 		return rng() < shorterSentenceProbability
-			? ucf(rhr() + ".")
+			? ucf(`${rhr()}.`)
 			: [ucf(rhr()), getRandomArrayItem([" and ", " or "]), rhr(), "."].join("");
 	};
 

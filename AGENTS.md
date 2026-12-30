@@ -9,7 +9,8 @@
 - **CLI**: `npx @marianmeres/random-human-readable` (bin `random-human-readable`, npm only) |
   from source: `node src/bin.ts --help`
 - **Test**: `pnpm test` | **Watch**: `pnpm run test:watch` | **Coverage**: `pnpm run test:coverage`
-- **Gate**: `pnpm run ci` (typecheck + lint + test + playground stamp check; what CI runs)
+- **Gate**: `pnpm run ci` (typecheck + lint + test + playground stamp check; what CI runs).
+  Lint warnings fail it too
 - **Build npm**: `pnpm run build` (tsc → `dist/`) | **JSR dry run**: `pnpm run jsr:check`
 - **Playground**: `pnpm run playground:dev` (dev, does not stamp) | `pnpm run playground:build`
   (`@marianmeres/bundle` → `playground/dist/bundle.js`, committed; `--stamp` sets the page's
