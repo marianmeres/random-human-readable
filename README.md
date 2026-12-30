@@ -101,15 +101,15 @@ coding agents. Results go to stdout, one per line, with nothing else around them
 
 ```bash
 npx @marianmeres/random-human-readable
-# fit-transparent-mouse-phrase
+# Gorgeous-Fold-Long-95
 
-npx @marianmeres/random-human-readable -n 3 --colors 0 --nouns 1
+npx @marianmeres/random-human-readable -n 3 --nouns 1 --digits 0 --no-capitalize
 # chubby-year
 # wooden-profit
 # refined-policy
 
 # a password
-npx @marianmeres/random-human-readable --capitalize --digits 2 --special-chars 1
+npx @marianmeres/random-human-readable --special-chars 1
 
 # reproducible, as a JSON array of strings
 npx @marianmeres/random-human-readable -n 3 --seed 42 --json
@@ -118,6 +118,10 @@ npx @marianmeres/random-human-readable -n 3 --seed 42 --json
 npx @marianmeres/random-human-readable sentence
 npx @marianmeres/random-human-readable paragraph --min-sentences 3
 ```
+
+The CLI's defaults are those of the [playground](https://rhr.meres.sk/), not of the library:
+no color, two digits, words capitalized. `--colors 1 --digits 0 --no-capitalize` gives what
+`getRandomHumanReadable()` does.
 
 Without `--seed` the CLI draws from a cryptographically secure source (Web Crypto), unlike
 the library, whose default is `Math.random`. Invalid arguments exit with code `2`, a message

@@ -35,7 +35,7 @@ interface SliderDef {
 	muted?: boolean;
 }
 
-/** The sliders, in display order. Defaults mirror the library's own defaults. */
+/** The sliders, in display order. Their defaults are the CLI's too (`src/cli.ts`). */
 const SLIDERS: SliderDef[] = [
 	{ key: "adjCount", label: "adjectives", min: 0, max: 5, value: 1 },
 	{ key: "colorsCount", label: "colors", min: 0, max: 5, value: 0 },

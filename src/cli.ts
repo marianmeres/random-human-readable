@@ -28,14 +28,15 @@ Options:
 
 Options without a command:
   --adj <n>            Number of adjectives (default: 1)
-  --colors <n>         Number of colors (default: 1)
+  --colors <n>         Number of colors (default: 0)
   --nouns <n>          Number of nouns (default: 2)
   --syllables <n>      Number of nonsense syllables, as one part (default: 0)
-  --digits <n>         Number of digits, as one part (default: 0)
+  --digits <n>         Number of digits, as one part (default: 2)
   --special-chars <n>  Number of special characters, as one part (default: 0)
   --join-with <str>    Separator between the parts, may be empty (default: "-")
-  --capitalize         Uppercase the first letter of each part
-  --randomize-case     Randomize the case of every letter
+  --capitalize         Uppercase the first letter of each part (default: on, turn it
+                       off with --no-capitalize)
+  --randomize-case     Randomize the case of every letter that --capitalize leaves alone
 
 Options for paragraph:
   --min-sentences <n>  Fewest sentences (default: 1)
@@ -47,11 +48,27 @@ Exit codes: 0 success, 2 invalid arguments (message on stderr, nothing on stdout
 
 Examples:
   npx @marianmeres/random-human-readable
-  npx @marianmeres/random-human-readable -n 5 --colors 0 --nouns 1
-  npx @marianmeres/random-human-readable --capitalize --join-with "" --digits 2
+  npx @marianmeres/random-human-readable -n 5 --nouns 1 --digits 0 --no-capitalize
+  npx @marianmeres/random-human-readable --join-with "" --special-chars 1
   npx @marianmeres/random-human-readable -n 3 --seed 42 --json
   npx @marianmeres/random-human-readable paragraph --min-sentences 3
 `.trim();
+
+/**
+ * What the words mode starts from. Not the library's defaults: these are the playground's
+ * (`DEFAULTS` in playground/src/main.ts), so keep the two in step.
+ */
+const DEFAULTS: Readonly<Options> = {
+	adjCount: 1,
+	colorsCount: 0,
+	nounsCount: 2,
+	syllablesCount: 0,
+	digitsCount: 2,
+	specialCharsCount: 0,
+	randomizeCase: false,
+	capitalize: true,
+	joinWith: "-",
+};
 
 /** The word count flags and the library option each one sets. */
 const COUNT_FLAGS = {
@@ -141,15 +158,17 @@ function run(args: string[]): string {
 		}
 		generate = () => generator.getRandomParagraph(min, max);
 	} else {
-		const options: Partial<Options> = {
-			joinWith: values["join-with"],
-			capitalize: values.capitalize,
-			randomizeCase: values["randomize-case"],
+		const options: Options = {
+			...DEFAULTS,
+			joinWith: values["join-with"] ?? DEFAULTS.joinWith,
+			capitalize: values.capitalize ?? DEFAULTS.capitalize,
+			randomizeCase: values["randomize-case"] ?? DEFAULTS.randomizeCase,
 		};
 		for (const flag of Object.keys(COUNT_FLAGS) as CountFlag[]) {
-			options[COUNT_FLAGS[flag]] = toInt(flag, values[flag], 0);
+			const key = COUNT_FLAGS[flag];
+			options[key] = toInt(flag, values[flag], 0) ?? DEFAULTS[key];
 		}
-		// E.g. `--adj 0 --colors 0 --nouns 0`: an empty line would pass for a result.
+		// E.g. `--adj 0 --nouns 0 --digits 0`: an empty line would pass for a result.
 		// Probed on a generator of its own, so the seeded one is not advanced.
 		const probe = createGenerator({ rng: () => 0 });
 		if (!probe.getRandomHumanReadable({ ...options, joinWith: false }).length) {
@@ -168,6 +187,7 @@ function parse(args: string[]) {
 			args,
 			strict: true,
 			allowPositionals: true,
+			allowNegative: true, // `--no-capitalize`: it is on by default
 			options: {
 				count: { type: "string", short: "n" },
 				json: { type: "boolean" },

@@ -39,13 +39,26 @@ function fails(message: RegExp, ...args: string[]): void {
 	assert.match(r.stderr, /--help/);
 }
 
-test("no arguments: one string with the library's defaults", () => {
-	const [adj, color, noun1, noun2, ...rest] = ok().split("-");
-	assert.ok(data.adjs.includes(adj));
-	assert.ok(data.colors.includes(color));
-	assert.ok(data.nouns.includes(noun1));
-	assert.ok(data.nouns.includes(noun2));
+/** The CLI's defaults (the playground's, not the library's). */
+const DEFAULTS = { colorsCount: 0, digitsCount: 2, capitalize: true };
+
+test("no arguments: one capitalized adjective-noun-noun-digits string", () => {
+	const words = (list: readonly string[]) =>
+		new Set(list.map((w) => w[0].toUpperCase() + w.slice(1)));
+	const [adj, noun1, noun2, digits, ...rest] = ok().split("-");
+	assert.ok(words(data.adjs).has(adj), adj);
+	assert.ok(words(data.nouns).has(noun1), noun1);
+	assert.ok(words(data.nouns).has(noun2), noun2);
+	assert.match(digits, /^\d{2}$/);
 	assert.deepEqual(rest, []);
+});
+
+test("an option changes that option only, the other defaults stay", () => {
+	assert.match(ok("--digits", "0"), /^[A-Z][a-z]+(-[A-Z][a-z]+){2}$/);
+	assert.match(ok("--colors", "1"), /^([A-Z][a-z]+-){4}\d{2}$/);
+	assert.match(ok("--no-capitalize"), /^([a-z]+-){3}\d{2}$/);
+	assert.match(ok("--join-with", ""), /^([A-Z][a-z]+){3}\d{2}$/);
+	assert.match(ok("--join-with=--"), /^([A-Z][a-z]+--){3}\d{2}$/);
 });
 
 test("every word option reaches the library", () => {
@@ -53,15 +66,14 @@ test("every word option reaches the library", () => {
 		ok(
 			...["--adj", "2", "--colors", "0", "--nouns", "1", "--syllables", "2"],
 			...["--digits", "3", "--special-chars", "4", "--join-with", " "],
-			"--capitalize",
+			"--no-capitalize",
 		),
-		/^([A-Z][a-z]+ ){3}[A-Z][a-z]{3} \d{3} [^\w\s]{4}$/,
+		/^([a-z]+ ){3}[a-z]{4} \d{3} [^\w\s]{4}$/,
 	);
 	const long = ok("--adj", "50", "--randomize-case", "--join-with", "");
 	assert.match(long, /[a-z]/);
-	assert.match(long, /[A-Z]/);
-	assert.match(ok("--join-with", ""), /^[a-z]+$/);
-	assert.match(ok("--join-with=--"), /^[a-z]+(--[a-z]+){3}$/);
+	assert.match(long, /[A-Z]{3}/); // capitalize alone never makes three in a row
+	assert.match(ok("--capitalize"), /^([A-Z][a-z]+-){3}\d{2}$/);
 });
 
 test("--count prints one result per line, --json always an array", () => {
@@ -91,7 +103,9 @@ test("--seed matches the README's createGenerator example", () => {
 		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 	};
 	for (const n of [0, 42, 0xffffffff]) {
-		const expected = createGenerator({ rng: seed(n) }).getRandomHumanReadable();
+		const expected = createGenerator({ rng: seed(n) }).getRandomHumanReadable(
+			DEFAULTS,
+		);
 		assert.equal(ok("--seed", String(n)), expected);
 	}
 });
@@ -147,7 +161,7 @@ test("invalid invocations", () => {
 	fails(/Unknown command 'toString'/, "toString");
 	fails(/Unknown command ''/, "");
 	fails(/Unexpected argument 'paragraph'/, "sentence", "paragraph");
-	fails(/Nothing to generate/, "--adj", "0", "--colors", "0", "--nouns", "0");
+	fails(/Nothing to generate/, "--adj", "0", "--nouns", "0", "--digits", "0");
 });
 
 test("a flag of another command is an error, not ignored", () => {
@@ -170,7 +184,7 @@ test("bin: streams and exit codes", () => {
 
 	const good = spawn("-n", "2");
 	assert.equal(good.status, 0);
-	assert.match(good.stdout, /^([a-z]+(-[a-z]+){3}\n){2}$/);
+	assert.match(good.stdout, /^(([A-Z][a-z]+-){3}\d{2}\n){2}$/);
 	assert.equal(good.stderr, "");
 
 	const bad = spawn("--nope");

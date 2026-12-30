@@ -108,13 +108,16 @@ Keep `USAGE` in `src/cli.ts`, the CLI section of [API.md](./API.md) and `tests/c
 
 - Commands: none (words), `sentence`, `paragraph`. Flags of the words mode are the `Options`
   names in kebab-case without `Count` (`specialCharsCount` → `--special-chars`)
+- Defaults of the words mode are `DEFAULTS` in `src/cli.ts`, not the library's: they mirror the
+  playground's `DEFAULTS` (`playground/src/main.ts`: no color, 2 digits, capitalize on). Change
+  the two together. `--no-capitalize` turns off what is on by default
 - stdout carries results only: one per line, or one JSON array of strings with `--json`
   (always an array). Messages go to stderr
 - Exit codes: `0` success, `2` invalid arguments. Anything ambiguous is an error, never
-  ignored: another command's flag, an unknown command, all word counts `0`
+  ignored: another command's flag, an unknown command, all counts `0`
 - Randomness: Web Crypto, never `Math.random` (people make passwords with it); `--seed` is
   mulberry32, identical to the README's `createGenerator` example. Changing the word lists or
-  the order of rng draws changes seeded output
+  the order of rng draws changes seeded output, and so does changing the defaults
 
 ## Validation Rules (enforced at runtime)
 

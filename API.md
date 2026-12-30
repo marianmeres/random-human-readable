@@ -30,19 +30,23 @@ Options for every command:
 | `--version`         | Print the version                                                               |
 | `-h`, `--help`      | Show the usage                                                                  |
 
-Options without a command:
+Options without a command. The defaults are the CLI's own (they match the playground), and
+the ones in bold differ from the library's:
 
 | Option                | Library option      | Default |
 | --------------------- | ------------------- | ------- |
 | `--adj <n>`           | `adjCount`          | `1`     |
-| `--colors <n>`        | `colorsCount`       | `1`     |
+| `--colors <n>`        | `colorsCount`       | **`0`** |
 | `--nouns <n>`         | `nounsCount`        | `2`     |
 | `--syllables <n>`     | `syllablesCount`    | `0`     |
-| `--digits <n>`        | `digitsCount`       | `0`     |
+| `--digits <n>`        | `digitsCount`       | **`2`** |
 | `--special-chars <n>` | `specialCharsCount` | `0`     |
 | `--join-with <str>`   | `joinWith`          | `"-"`   |
-| `--capitalize`        | `capitalize`        | off     |
+| `--capitalize`        | `capitalize`        | **on**  |
 | `--randomize-case`    | `randomizeCase`     | off     |
+
+`--no-capitalize` turns the capitalization off. With `--randomize-case` alone the first letter
+of each part stays uppercase; add `--no-capitalize` to randomize that one too.
 
 Options for `paragraph`:
 
@@ -55,10 +59,11 @@ Options for `paragraph`:
 colors.
 
 **Exit codes:** `0` success, `2` invalid arguments (message on stderr, nothing on stdout). An
-option that belongs to another command, and word counts that are all `0`, are invalid too.
+option that belongs to another command, and counts that are all `0`, are invalid too.
 
 **Randomness:** Web Crypto by default. With `--seed` it is mulberry32: the same seed, options
-and package version give the same output. A release that changes the word lists changes it.
+and package version give the same output. A release that changes the word lists or the
+defaults changes it.
 
 **Separator starting with a dash:** write it with `=`, as in `--join-with=--` (a single `-` is
 fine either way).
