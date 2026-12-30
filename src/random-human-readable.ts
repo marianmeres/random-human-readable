@@ -299,7 +299,7 @@ export const data: Generator["data"] = defaultGenerator.data;
 /** Returns a random adjective. */
 export const getRandomAdj = (): string => defaultGenerator.getRandomAdj();
 
-/** Returns a random CSS color name. */
+/** Returns a random color name (plain English, not necessarily a CSS keyword). */
 export const getRandomColor = (): string => defaultGenerator.getRandomColor();
 
 /** Returns a random noun. */

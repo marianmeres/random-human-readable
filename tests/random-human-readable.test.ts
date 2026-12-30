@@ -267,6 +267,22 @@ test("source word lists contain no duplicates", () => {
 	assert.deepStrictEqual(new Set(data.nouns).size, data.nouns.length);
 });
 
+test("source word lists do not share words", () => {
+	const all = [...data.adjs, ...data.colors, ...data.nouns];
+	assert.deepStrictEqual(
+		all.filter((w, i) => all.indexOf(w) !== i),
+		[],
+	);
+});
+
+test("source word lists contain only plain lowercase words of 3 to 12 letters", () => {
+	const all = [...data.adjs, ...data.colors, ...data.nouns];
+	assert.deepStrictEqual(
+		all.filter((w) => !/^[a-z]{3,12}$/.test(w)),
+		[],
+	);
+});
+
 test("createGenerator: custom rng makes output deterministic", () => {
 	const g1 = createGenerator({ rng: mulberry32(42) });
 	const g2 = createGenerator({ rng: mulberry32(42) });

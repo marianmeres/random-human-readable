@@ -158,7 +158,7 @@ getRandomParagraph(2, 4);
 
 ### `getRandomAdj()`
 
-Returns a random adjective from the built-in list (244 items).
+Returns a random adjective from the built-in list (828 items).
 
 **Returns:** `string`
 
@@ -166,7 +166,8 @@ Returns a random adjective from the built-in list (244 items).
 
 ### `getRandomColor()`
 
-Returns a random CSS color name from the built-in list (129 items).
+Returns a random color name from the built-in list (109 items). The names are plain English
+words (`amber`, `teal`, `terracotta`), not necessarily valid CSS color keywords.
 
 **Returns:** `string`
 
@@ -174,7 +175,7 @@ Returns a random CSS color name from the built-in list (129 items).
 
 ### `getRandomNoun()`
 
-Returns a random noun from the built-in list (1458 items).
+Returns a random noun from the built-in list (2138 items).
 
 **Returns:** `string`
 

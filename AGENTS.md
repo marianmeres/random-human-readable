@@ -27,9 +27,9 @@
   random-human-readable.ts     — All library implementation
   cli.ts                       — CLI: runCli(args, io) returns the exit code (node:util parseArgs)
   bin.ts                       — npm `bin` entry: runs runCli, sets process.exitCode
-  adjs.ts                      — Adjectives word list (244 items, deduped)
-  colors.ts                    — CSS color names list (129 items)
-  nouns.ts                     — Nouns word list (1458 items, deduped)
+  adjs.ts                      — Adjectives word list (828 items)
+  colors.ts                    — Color names list (109 items, plain English, not CSS keywords)
+  nouns.ts                     — Nouns word list (2138 items)
 /tests
   random-human-readable.test.ts — Runtime tests (node:test)
   cli.test.ts                  — CLI tests: runCli() in-process, plus a spawned src/bin.ts
@@ -87,7 +87,11 @@ interface Options {
 1. All library implementation in single file `src/random-human-readable.ts`
 2. Entry point `src/mod.ts` only re-exports, and never the CLI: `node:*` imports live in
    `cli.ts` / `bin.ts` only (the library also runs in browsers)
-3. Word lists are plain string arrays — no dependencies
+3. Word lists are plain string arrays — no dependencies. They are hand-curated and alphabetical;
+   the tests enforce `/^[a-z]{3,12}$/` and that no word repeats, within a list or across the
+   three. By convention: single everyday English words only (no glued compounds such as
+   `lightsalmon`), no quantities or insults among the adjectives, no people or body parts
+   among the nouns (next to a color they read as an insult), nothing grim or vulgar
 4. `joinWith: false` returns `string[]` instead of `string`
 5. Module-level exports are bound to a default generator created from the built-in word lists and `Math.random`. Both can be swapped via `setRandomSource()` (rng only) or replaced wholesale via `createGenerator()` (rng + lists).
 6. All count options validate to non-negative integers; `shorterSentenceProbability` validates to `[0, 1]`. Invalid input throws `TypeError`/`RangeError` rather than coercing.

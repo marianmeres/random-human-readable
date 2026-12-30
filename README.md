@@ -5,8 +5,8 @@
 [![License](https://img.shields.io/npm/l/@marianmeres/random-human-readable)](LICENSE)
 
 Simple utility function to generate random but human-readable
-strings. The internal English words dictionary has ~1450 nouns, ~240 adjectives
-and ~130 colors, which makes — **with default options** — over 66 billion unique choices.
+strings. The internal, hand-curated English words dictionary has ~2100 nouns, ~830 adjectives
+and ~110 colors, which makes — **with default options** — over 400 billion unique choices.
 
 Should you worry about collisions, you can grow the count of possible choices by orders
 of magnitude by simply increasing the `adjCount/colorsCount/nounsCount/syllablesCount`
